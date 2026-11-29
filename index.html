@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tds-maze" content="tds-c741c61401">
+<title>Portfolio | Data and DevOps projects</title>
+<meta name="description" content="Small, finished data and DevOps projects: JSON repair, file reorganization with shell, and sales analysis.">
+<style>
+  :root {
+    --paper: #f7f6f2;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9d6cc;
+    --accent: #1f5f8b;
+    --code-bg: #eceae2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #151a24;
+      --ink: #e8e9ee;
+      --muted: #9aa3b5;
+      --line: #2c3445;
+      --accent: #7fb6dd;
+      --code-bg: #1e2532;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; margin: 3rem 0 0.25rem; }
+  p { margin: 0 0 1rem; }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 34rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .project { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2.5rem; }
+  .project h2 { margin-top: 0; }
+  .tools { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+  pre {
+    background: var(--code-bg);
+    padding: 0.9rem 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font: 0.85rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    margin: 0 0 1rem;
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 1.5rem; }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>I fix messy data and automate the clean-up.</h1>
+    <p class="lede">Three small projects, each with a clear input, a script, and a result I checked. I work with Python, shell and JSON.</p>
+  </header>
+
+  <section class="project" id="json-repair">
+    <h2>Repairing a corrupted JSON log export</h2>
+    <p class="tools">Python, JSON</p>
+    <p>A 179 KB log file with eight syntax errors would not parse. I fixed them one at a time, re-validating after each change: two missing commas, one missing opening brace, three unquoted keys and two single-quoted keys. A line-by-line diff confirmed that only syntax changed and all 300 records survived.</p>
+    <pre>python3 -c "import json; json.load(open('fixed.json'))"</pre>
+  </section>
+
+  <section class="project" id="file-reorganizer">
+    <h2>Reorganizing a legacy archive by category</h2>
+    <p class="tools">Bash, find, grep</p>
+    <p>Thirty text files in nested folders had to move into <code>{category}/{path-with-dashes}-{filename}</code>. Names contained spaces, accents and a Cyrillic lookalike letter, so the script reads paths null-delimited and quotes every variable. Extracting with the wrong tool had silently garbled the names, which taught me to check encodings before trusting a checksum.</p>
+    <pre>find . -type f -name '*.txt' -print0 | while IFS= read -r -d '' f; do
+  cat=$(grep -m1 '^category:' "$f" | cut -d' ' -f2-)
+  mkdir -p "$cat" &amp;&amp; mv -- "$f" "$cat/${f#./}"
+done</pre>
+  </section>
+
+  <section class="project" id="sales-analysis">
+    <h2>Regional revenue from a sales CSV</h2>
+    <p class="tools">Python, csv</p>
+    <p>From 128 transactions, I calculated revenue as quantity times price for one city in one month. I read the date format first (<code>2025-Jan-8</code>), confirmed city names had no stray whitespace, and checked the four matching rows by hand before reporting the rounded total.</p>
+  </section>
+
+  <footer>
+    <p>Contact: <!--email_off-->24f3000972@ds.study.iitm.ac.in<!--/email_off--></p>
+  </footer>
+</main>
+</body>
+</html>
